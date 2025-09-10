@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>احتفالية البالونات</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .balloon {
+            position: absolute;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform: translateY(100vh);
+            animation: balloonRise 1.5s ease-out forwards;
+        }
+        
+        .balloon:hover {
+            transform: translateY(0) scale(1.1);
+        }
+        
+        .balloon-body {
+            width: 120px;
+            height: 150px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        
+        .balloon-string {
+            position: absolute;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 80px;
+            background: #333;
+        }
+        
+        /* مختلف الألوان للبالونات */
+        .balloon-1 .balloon-body { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+        .balloon-2 .balloon-body { background: linear-gradient(135deg, #4ecdc4, #26d0ce); }
+        .balloon-3 .balloon-body { background: linear-gradient(135deg, #45b7d1, #3742fa); }
+        .balloon-4 .balloon-body { background: linear-gradient(135deg, #96ceb4, #2ed573); }
+        .balloon-5 .balloon-body { background: linear-gradient(135deg, #feca57, #ff9ff3); }
+        .balloon-6 .balloon-body { background: linear-gradient(135deg, #ff7675, #d63031); }
+        .balloon-7 .balloon-body { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+        .balloon-8 .balloon-body { background: linear-gradient(135deg, #fd79a8, #e84393); }
+        .balloon-9 .balloon-body { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+        .balloon-10 .balloon-body { background: linear-gradient(135deg, #55a3ff, #2d3436); }
+        
+        @keyframes balloonRise {
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes balloonPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { 
+                transform: scale(0);
+                opacity: 0;
+            }
+        }
+        
+        .popped {
+            animation: balloonPop 0.6s ease forwards;
+        }
+        
+        .explosion-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: explode 1.2s ease-out forwards;
+        }
+        
+        @keyframes explode {
+            to {
+                transform: translate(var(--dx), var(--dy)) scale(0);
+                opacity: 0;
+            }
+        }
+        
+        .message-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            max-width: 600px;
+            text-align: center;
+            opacity: 0;
+            z-index: 1000;
+            background: linear-gradient(45deg, #fff, #f8f9fa);
+            border: 3px solid #ffd700;
+        }
+        
+        .message-container.show {
+            animation: messageAppear 1s ease forwards;
+        }
+        
+        @keyframes messageAppear {
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        .message-title {
+            font-size: 18px;
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .message-text {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #636e72;
+            margin-bottom: 30px;
+        }
+        
+        .confetti {
+            position: fixed;
+            top: -10px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--color);
+            animation: confetti-fall 3s linear infinite;
+        }
+        
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .restart-btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <!-- البالون الحالي سيظهر هنا -->
+    </div>
+    
+    <div class="message-container" id="messageContainer">
+        <div class="message-title">🎉 كل عام وأنت بألف خير 🎉</div>
+        <div class="message-text">  أحلى من يكبر يا حلوتي<br>
+        </div>
+        <button class="restart-btn" onclick="restartAnimation()">ابدأ من جديد</button>
+    </div>
+
+    <script>
+        let currentBalloonNumber = 1;
+        let currentBalloon = null;
+        
+        function createBalloon(number) {
+            const container = document.getElementById('container');
+            
+            const balloon = document.createElement('div');
+            balloon.className = `balloon balloon-${number}`;
+            balloon.innerHTML = `
+                <div class="balloon-body">${number}</div>
+                <div class="balloon-string"></div>
+            `;
+            
+            balloon.addEventListener('click', () => popBalloon(balloon, number));
+            
+            container.appendChild(balloon);
+            currentBalloon = balloon;
+        }
+        
+        function popBalloon(balloon, number) {
+            // إنشاء تأثير الانفجار
+            createExplosion(balloon);
+            
+            balloon.classList.add('popped');
+            
+            // انتظار انتهاء الانفجار ثم إنشاء البالون التالي
+            setTimeout(() => {
+                balloon.remove();
+                currentBalloonNumber++;
+                
+                if (currentBalloonNumber <= 10) {
+                    // إنشاء البالون التالي بعد فترة قصيرة
+                    setTimeout(() => {
+                        createBalloon(currentBalloonNumber);
+                    }, 500);
+                } else {
+                    // عرض الرسالة النهائية
+                    setTimeout(() => {
+                        showMessage();
+                        createConfetti();
+                    }, 1000);
+                }
+            }, 600);
+        }
+        
+        function createExplosion(balloon) {
+            const explosion = document.createElement('div');
+            explosion.className = 'explosion-effect';
+            balloon.appendChild(explosion);
+            
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff7675'];
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (i * 24) * Math.PI / 180;
+                const distance = 120 + Math.random() * 80;
+                particle.style.setProperty('--dx', `${Math.cos(angle) * distance}px`);
+                particle.style.setProperty('--dy', `${Math.sin(angle) * distance}px`);
+                
+                explosion.appendChild(particle);
+            }
+            
+            setTimeout(() => explosion.remove(), 1200);
+        }
+        
+        function showMessage() {
+            const messageContainer = document.getElementById('messageContainer');
+            messageContainer.classList.add('show');
+        }
+        
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57', '#ff7675', '#a29bfe', '#fd79a8'];
+            
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 5000);
+                }, i * 50);
+            }
+        }
+        
+        function restartAnimation() {
+            currentBalloonNumber = 1;
+            currentBalloon = null;
+            
+            // إزالة البالون الحالي إذا كان موجود
+            const container = document.getElementById('container');
+            container.innerHTML = '';
+            
+            document.getElementById('messageContainer').classList.remove('show');
+            
+            // إزالة جميع قطع الكونفيتي
+            document.querySelectorAll('.confetti').forEach(c => c.remove());
+            
+            setTimeout(() => {
+                createBalloon(currentBalloonNumber);
+            }, 300);
+        }
+        
+        // بدء التطبيق
+        createBalloon(currentBalloonNumber);
+    </script>
+</body>
+</html>
